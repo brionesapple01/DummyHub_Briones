@@ -1,0 +1,110 @@
+Checklist for Testing DummyHub
+
+1. Login and authentication
+- [x] Login page displays correctly.
+- [x] User can log in with valid DummyJSON credentials.
+- [x] Invalid credentials show an error message.
+- [x] Successful login redirects to the Dashboard.
+- [x] Logged-in users cannot access the Login page.
+- [x] Logged-out users cannot access protected pages.
+- [x] Refreshing the page preserves the login session, if session persistence is enabled.
+- [x] Logout works and returns the user to Login.
+
+    Check if content is really from API 
+= appState.auth.user
+
+2. Dashboard
+- [x] Dashboard loads successfully after login.
+- [x] Dashboard displays the correct user information.
+- [ ] Dashboard content loads from the API.
+- [ ] Loading and error messages work correctly.
+
+3. Shop and Product Details
+- [ ] Shop displays products from DummyJSON.
+- [ ] Product information is displayed correctly.
+- [ ] Product details open when a product is selected.
+- [ ] Product images display correctly.
+- [ ] Invalid product routes show the Not Found page.
+
+4. Cart and Checkout
+- [ ] User can add products to the cart.
+- [ ] Cart displays the selected products.
+- [ ] Product quantities can be changed.
+- [ ] Products can be removed.
+- [ ] Subtotal and total are calculated correctly.
+- [ ] Checkout page works.
+- [ ] Empty cart is handled properly.
+
+5. Recipes and Recipe Details
+- [ ] Recipes load from DummyJSON.
+- [ ] Recipe information displays correctly.
+- [ ] Selecting a recipe opens its detail page.
+- [ ] Recipe images and ingredients display correctly.
+- [ ] Invalid recipe routes are handled.
+
+6. Community and Post Details
+- [ ] Community posts load correctly.
+- [ ] Selecting a post opens its detail page.
+- [ ] Post details display correctly.
+- [ ] Comments load correctly.
+- [ ] Comment author information displays correctly.
+- [ ] Logged-in users can add comments.
+- [ ] Empty comments are rejected.
+- [ ] Comments longer than 280 characters are rejected.
+- [ ] HTML-like input is displayed safely and does not execute as HTML or JavaScript.
+
+7. People and User Profiles
+- [ ] People page displays users.
+- [ ] User information displays correctly.
+- [ ] Selecting a user opens their profile.
+- [ ] Profile details correspond to the selected user.
+- [ ] Invalid user routes are handled.
+
+8. Tasks
+These are the six task requirements from the assignment. 
+- [ ] Tasks load for the authenticated user.
+- [ ] User can add a task with 3–120 characters.
+- [ ] User can mark a task as completed.
+- [ ] User can mark a completed task as active.
+- [ ] User can delete a task.
+- [ ] A task is removed only when the API confirms isDeleted: true.
+- [ ] Locally created tasks do not send invalid update/delete requests.
+- [ ] All filter works.
+- [ ] Active filter works.
+- [ ] Completed filter works.
+- [ ] The "N items left" counter is correct.
+- [ ] Pagination works if included in your implementation.
+Important: The original Tasks requirement specifies loading the authenticated user's todos. We should verify that your current implementation matches this, since we previously adjusted the page to display the global DummyJSON todos.
+
+9. Routing and Navigation
+- [ ] All navigation links work.
+- [ ] Active navigation link is highlighted.
+- [ ] Browser Back button works.
+- [ ] Browser Forward button works.
+- [ ] Direct navigation to valid routes works.
+- [ ] Protected routes redirect logged-out users to Login.
+- [ ] Unknown routes display the 404 page.
+- [ ] Back to Dashboard link on the 404 page works.
+- [ ] Login page hides the main header.
+
+10. API and JavaScript requirements
+- [ ] API requests use fetch().
+- [ ] API requests are handled inside api.js.
+- [ ] API responses check response.ok.
+- [ ] Loading states are displayed when needed.
+- [ ] API errors are handled without crashing the app.
+- [ ] User and API content is safely escaped before being inserted into innerHTML.
+- [ ] Code uses const and let, not var.
+- [ ] No inline JavaScript event handlers.
+- [ ] Project uses vanilla JavaScript and ES modules.
+- [ ] Project runs through Live Server.
+
+11. Appearance and final checks
+- [ ] Header and navigation display correctly.
+- [ ] Profile avatar and name are aligned.
+- [ ] Buttons and forms are styled consistently.
+- [ ] Pages are readable on different screen sizes.
+- [ ] No blank pages.
+- [ ] No unexpected console errors.
+- [ ] No broken images.
+- [ ] No broken navigation links.

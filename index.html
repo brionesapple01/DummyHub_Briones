@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DummyHub</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="#/">DummyHub</a>
+
+    <nav class="site-nav" id="main-nav">
+      <a href="#/" data-route="dashboard">Dashboard</a>
+      <a href="#/shop" data-route="shop">Shop</a>
+      <a href="#/recipes" data-route="recipes">Recipes</a>
+      <a href="#/community" data-route="community">Community</a>
+      <a href="#/people" data-route="people">People</a>
+      <a href="#/tasks" data-route="tasks">Tasks</a>
+      <a href="#/cart" data-route="cart">
+        Cart <span class="cart-badge" id="cart-badge">0</span>
+      </a>
+    </nav>
+
+    <div class="user-area" id="user-area">
+      <a href="#/login">Login</a>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="site-footer">
+    <p>DummyHub &middot; Data from DummyJSON</p>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/views/login.js"></script>
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/shop.js"></script>
+  <script src="js/views/product-detail.js"></script>
+  <script src="js/views/cart.js"></script>
+  <script src="js/views/recipes.js"></script>
+  <script src="js/views/recipe-detail.js"></script>
+  <script src="js/views/community.js"></script>
+  <script src="js/views/post-detail.js"></script>
+  <script src="js/views/people.js"></script>
+  <script src="js/views/user-profile.js"></script>
+  <script src="./js/views/tasks.js"></script>
+  <script src="js/views/not-found.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

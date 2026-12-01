@@ -1,0 +1,515 @@
+
+/* ---------- 1. Theme Variables ---------- */
+:root {
+  --accent: #9875e8;
+  --accent-dark: #805bd1;
+  --bg: #f7f4fc;
+  --surface: #ffffff;
+  --text: #302747;
+  --text-muted: #89829a;
+  --border: #eee8f6;
+  --danger: #e87991;
+  --success: #65b895;
+  --gap: 18px;
+  --radius: 14px;
+}
+
+/* ---------- 2. Base Styles ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-dark);
+}
+
+h1, h2, h3 {
+  color: var(--text);
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+/* ---------- 3. Header and Navigation ---------- */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap);
+  padding: 18px 5%;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 3px 15px rgba(72, 47, 112, 0.04);
+}
+
+.brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.site-nav a {
+  padding: 9px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.site-nav a:hover {
+  background: #f5f0ff;
+  color: var(--accent-dark);
+}
+
+.site-nav a.is-active {
+  background: #eee6ff;
+  color: var(--accent-dark);
+}
+
+.cart-badge {
+  display: inline-block;
+  min-width: 20px;
+  padding: 1px 7px;
+  border-radius: 20px;
+  background: var(--danger);
+  color: white;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- 4. Main Layout ---------- */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  min-height: 75vh;
+}
+
+.site-footer {
+  padding: 24px;
+  text-align: center;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: white;
+}
+
+/* ---------- 5. Buttons ---------- */
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 11px;
+  background: var(--accent);
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(152, 117, 232, 0.2);
+}
+
+button:disabled {
+  background: #ded8e8;
+  color: #89829a;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ---------- 6. Forms ---------- */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: white;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(152, 117, 232, 0.12);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.form-row {
+  margin-bottom: var(--gap);
+}
+
+.form-row input {
+  width: 100%;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Tasks form: input and button on the same row */
+.task-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 24px 0;
+}
+
+.task-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #ddd6f3;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.task-form button {
+  flex-shrink: 0;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.task-form button:hover {
+  background: var(--accent-dark);
+}
+
+.task-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- 7. Cards and Content ---------- */
+.login-card,
+.product-card,
+.recipe-card,
+.post-card,
+.comment-card,
+.task-card,
+.person-card {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 18px rgba(72, 47, 112, 0.045);
+}
+
+.login-card {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 30px;
+}
+
+.post-detail {
+  padding: 28px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(72, 47, 112, 0.04);
+}
+
+.comments-list {
+  display: grid;
+  gap: 12px;
+}
+
+.comment-card {
+  box-shadow: none;
+  background: #faf8ff;
+}
+
+/* ---------- 8. Loading and Error States ---------- */
+.state-message {
+  padding: 20px;
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.state-loading {
+  background: #eee8ff;
+  color: var(--accent-dark);
+}
+
+.state-empty {
+  background: white;
+  border: 1px dashed var(--border);
+  color: var(--text-muted);
+}
+
+.state-error {
+  background: #fff0f2;
+  color: var(--danger);
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+/* ---------- 9. Responsive Design ---------- */
+@media (max-width: 700px) {
+  .site-header {
+    padding: 14px;
+  }
+
+  .site-nav {
+    flex-basis: 100%;
+    order: 3;
+  }
+
+  main {
+    padding: 20px 14px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .post-detail {
+    padding: 18px;
+  }
+
+  .task-form {
+    gap: 8px;
+  }
+
+  .task-form button {
+    padding: 12px 14px;
+  }
+}
+
+/* ---------- 10. Dashboard Redesign ---------- */
+
+/* Dashboard main headings */
+main h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #49366b;
+  margin-bottom: 12px;
+}
+
+main h2 {
+  color: #604b83;
+  font-weight: 700;
+  margin-top: 28px;
+}
+
+/* Dashboard sections */
+main section {
+  margin-bottom: 24px;
+}
+
+/* Dashboard cards */
+main section article,
+main section .card,
+main .dashboard-card {
+  background: #ffffff;
+  border: 1px solid #eee6fa;
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 16px;
+  box-shadow: 0 5px 20px rgba(103, 75, 150, 0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+main section article:hover,
+main section .card:hover,
+main .dashboard-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 25px rgba(103, 75, 150, 0.12);
+}
+
+/* Dashboard links */
+main section a {
+  color: #8966d4;
+  font-weight: 600;
+}
+
+main section a:hover {
+  color: #6845b2;
+}
+
+/* Dashboard buttons */
+main section button {
+  border-radius: 12px;
+  padding: 11px 20px;
+}
+
+/* Dashboard paragraphs */
+main p {
+  color: #777087;
+  line-height: 1.7;
+}
+
+/* Dashboard lists */
+main ul {
+  padding-left: 22px;
+}
+
+main li {
+  margin-bottom: 10px;
+}
+
+/* Dashboard responsive layout */
+@media (min-width: 768px) {
+  main section {
+    border-radius: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  main h1 {
+    font-size: 1.65rem;
+  }
+
+  main section article,
+  main section .card {
+    padding: 16px;
+  }
+}
+
+/* ---------- Profile Header Fix ---------- */
+
+.user-area {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  flex-wrap: nowrap;
+}
+
+.user-area img {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #eee6ff;
+}
+
+.user-area span,
+.user-area p {
+  margin: 0;
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.user-area button {
+  white-space: nowrap;
+  margin-left: 12px;
+}
+
+/* ---------- Profile Avatar and Name Alignment ---------- */
+
+.user-area {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 10px;
+  height: 42px;
+}
+
+.user-info .user-avatar {
+  display: block;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0;
+}
+
+.user-info span {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.user-area button {
+  margin: 0;
+}
