@@ -9,6 +9,12 @@ let productDetailData = {
 const renderProductDetailView = (container) => {
   const product = productDetailData.product;
 
+  const productStocks = getState().productStocks;
+
+  const currentStock = product
+    ? (productStocks[product.id] ?? product.stock)
+    : 0;
+
   container.innerHTML = `
     <section class="product-detail-page">
       ${
@@ -30,14 +36,15 @@ const renderProductDetailView = (container) => {
                   <p>Category: ${escapeHTML(product.category)}</p>
                   <p>Brand: ${escapeHTML(product.brand || 'Not available')}</p>
                   <p>Rating: ${product.rating}</p>
-                  <p>Stock: ${product.stock}</p>
+                  <p>Stock: ${currentStock}</p>
 
                   <button
                     type="button"
                     id="add-to-cart"
                     data-product-id="${product.id}"
+                    ${currentStock <= 0 ? 'disabled' : ''}
                   >
-                    Add to Cart
+                    ${currentStock <= 0 ? 'Out of Stock' : 'Add to Cart'}
                   </button>
                 </div>
               </div>
@@ -85,7 +92,16 @@ const productDetailView = {
           return;
         }
 
-        const currentCart = getState().cart;
+        const state = getState();
+        const currentStock =
+          state.productStocks[product.id] ?? product.stock;
+
+        if (currentStock <= 0) {
+          alert('Sorry, this product is out of stock.');
+          return;
+        }
+
+        const currentCart = state.cart;
         const existingProduct = currentCart.find(
           (item) => item.id === product.id
         );
@@ -105,7 +121,15 @@ const productDetailView = {
           ];
         }
 
-        setState({ cart: updatedCart });
+        const updatedStocks = {
+          ...state.productStocks,
+          [product.id]: currentStock - 1
+        };
+
+        setState({
+          cart: updatedCart,
+          productStocks: updatedStocks
+        });
 
         alert('Product added to cart!');
       }

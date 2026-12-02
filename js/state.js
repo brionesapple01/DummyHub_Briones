@@ -20,6 +20,28 @@ const getSavedAuth = () => {
   }
 };
 
+// Gets saved product stock from localStorage.
+const getSavedProductStocks = () => {
+  try {
+    return JSON.parse(
+      localStorage.getItem('dummyhub-product-stocks')
+    ) || {};
+  } catch (error) {
+    return {};
+  }
+};
+
+// Gets the saved shopping cart from localStorage.
+const getSavedCart = () => {
+  try {
+    return JSON.parse(
+      localStorage.getItem('dummyhub-cart')
+    ) || [];
+  } catch (error) {
+    return [];
+  }
+};
+
 // The ONE object that holds all the app's data.
 let appState = {
   auth: getSavedAuth(),
@@ -27,7 +49,8 @@ let appState = {
     name: 'dashboard',
     params: {}
   },
-  cart: [],
+  cart: getSavedCart(),
+  productStocks: getSavedProductStocks(),
   recipes: [],
   selectedRecipe: null,
   posts: [],
@@ -80,7 +103,7 @@ const getState = () => {
   return appState;
 };
 
-// Changes the state, saves the login session, then redraws the current view.
+// Changes the state, saves data, then redraws the current view.
 const setState = (patch) => {
   appState = { ...appState, ...patch };
 
@@ -93,6 +116,30 @@ const setState = (patch) => {
       );
     } catch (error) {
       console.error('Unable to save login session:', error);
+    }
+  }
+
+  // Save product stock.
+  if (patch.productStocks) {
+    try {
+      localStorage.setItem(
+        'dummyhub-product-stocks',
+        JSON.stringify(appState.productStocks)
+      );
+    } catch (error) {
+      console.error('Unable to save product stock:', error);
+    }
+  }
+
+  // Save shopping cart.
+  if (patch.cart) {
+    try {
+      localStorage.setItem(
+        'dummyhub-cart',
+        JSON.stringify(appState.cart)
+      );
+    } catch (error) {
+      console.error('Unable to save shopping cart:', error);
     }
   }
 

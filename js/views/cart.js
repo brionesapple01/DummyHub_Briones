@@ -3,13 +3,11 @@
 const renderCartView = (container) => {
   const { cart, lastReceipt, pastCarts } = getState();
 
-  // Calculate the cart subtotal.
   const subtotal = cart.reduce(
     (sum, product) => sum + product.price * product.quantity,
     0
   );
 
-  // Calculate the discount.
   const discount = cart.reduce((sum, product) => {
     const productTotal = product.price * product.quantity;
     const percentage = product.discountPercentage || 0;
@@ -17,7 +15,6 @@ const renderCartView = (container) => {
     return sum + productTotal * (percentage / 100);
   }, 0);
 
-  // Calculate the grand total.
   const grandTotal = subtotal - discount;
 
   container.innerHTML = `
@@ -134,7 +131,6 @@ const cartView = {
   render: renderCartView,
 
   mount: (container) => {
-    // Handle cart buttons and checkout.
     container.addEventListener('click', async (event) => {
       const button = event.target.closest('button');
 
@@ -143,31 +139,61 @@ const cartView = {
       const action = button.dataset.action;
       const productId = Number(button.dataset.id);
 
+      // Increase, decrease, or remove cart items.
       if (action) {
-        const cart = getState().cart;
-        let updatedCart;
+        const state = getState();
+        const cart = state.cart;
+        const product = cart.find(item => item.id === productId);
+
+        if (!product) return;
+
+        let updatedCart = cart;
+        const updatedStocks = { ...state.productStocks };
+
+        const currentStock =
+          updatedStocks[productId] ?? product.stock;
 
         if (action === 'increase') {
-          updatedCart = cart.map(product =>
-            product.id === productId
-              ? { ...product, quantity: product.quantity + 1 }
-              : product
+          if (currentStock <= 0) {
+            alert('Sorry, this product is out of stock.');
+            return;
+          }
+
+          updatedCart = cart.map(item =>
+            item.id === productId
+              ? { ...item, quantity: item.quantity + 1 }
+              : item
           );
-        } else if (action === 'decrease') {
-          updatedCart = cart
-            .map(product =>
-              product.id === productId
-                ? { ...product, quantity: product.quantity - 1 }
-                : product
-            )
-            .filter(product => product.quantity > 0);
-        } else if (action === 'remove') {
-          updatedCart = cart.filter(
-            product => product.id !== productId
-          );
+
+          updatedStocks[productId] = currentStock - 1;
         }
 
-        setState({ cart: updatedCart });
+        else if (action === 'decrease') {
+          updatedCart = cart
+            .map(item =>
+              item.id === productId
+                ? { ...item, quantity: item.quantity - 1 }
+                : item
+            )
+            .filter(item => item.quantity > 0);
+
+          updatedStocks[productId] = currentStock + 1;
+        }
+
+        else if (action === 'remove') {
+          updatedCart = cart.filter(
+            item => item.id !== productId
+          );
+
+          updatedStocks[productId] = currentStock + product.quantity;
+        }
+
+        setState({
+          cart: updatedCart,
+          productStocks: updatedStocks
+        });
+
+        return;
       }
 
       // Process checkout.
@@ -194,10 +220,10 @@ const cartView = {
             quantity: product.quantity
           }));
 
-          // Send the cart to DummyJSON.
           const receipt = await addCart(userId, products);
 
-          // Save the receipt and clear the cart.
+          // Keep stock reduced after successful checkout.
+          // Only the cart is emptied.
           setState({
             cart: [],
             lastReceipt: receipt
@@ -205,7 +231,6 @@ const cartView = {
 
           alert('Checkout successful!');
 
-          // Refresh the user's past orders.
           const result = await getUserCarts(userId);
 
           setState({

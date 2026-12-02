@@ -1,6 +1,6 @@
-Checklist for Testing DummyHub
+# Checklist for Testing DummyHub
 
-1. Login and authentication
+## 1. Login and Authentication
 - [x] Login page displays correctly.
 - [x] User can log in with valid DummyJSON credentials.
 - [x] Invalid credentials show an error message.
@@ -9,102 +9,159 @@ Checklist for Testing DummyHub
 - [x] Logged-out users cannot access protected pages.
 - [x] Refreshing the page preserves the login session, if session persistence is enabled.
 - [x] Logout works and returns the user to Login.
+- [x] Logout clears the authentication information.
+- [x] Logout clears the shopping cart.
+- [x] Logging out and logging in again does not restore the previous cart.
 
-    Check if content is really from API 
-= appState.auth.user
-
-2. Dashboard
+## 2. Dashboard
 - [x] Dashboard loads successfully after login.
 - [x] Dashboard displays the correct user information.
-- [ ] Dashboard content loads from the API.
-- [ ] Loading and error messages work correctly.
+- [x] Dashboard content loads from the API.
+  - Check in Console: `appState.auth.user`
+- [x] Loading and error messages work correctly.
 
-3. Shop and Product Details
-- [ ] Shop displays products from DummyJSON.
-- [ ] Product information is displayed correctly.
-- [ ] Product details open when a product is selected.
-- [ ] Product images display correctly.
-- [ ] Invalid product routes show the Not Found page.
+## 3. Shop and Product Details
+- [x] Shop displays products from DummyJSON.
+- [x] Product information is displayed correctly.
+- [x] Product details open when a product is selected.
+- [x] Product images display correctly.
+- [x] Invalid product routes show the Not Found page.
+  - Test with: `#/this-page-does-not-exist`
+- [x] Product stock is displayed correctly.
+- [x] Adding a product decreases its displayed stock.
+- [x] Product stock updates when the cart quantity changes.
+- [x] Product stock is restored when a product is removed from the cart.
+- [x] Out-of-stock products cannot be added to the cart.
+- [x] Product stock resets to the original API value after logout, according to the additional stock behavior implemented.
 
-4. Cart and Checkout
-- [ ] User can add products to the cart.
-- [ ] Cart displays the selected products.
-- [ ] Product quantities can be changed.
-- [ ] Products can be removed.
-- [ ] Subtotal and total are calculated correctly.
-- [ ] Checkout page works.
-- [ ] Empty cart is handled properly.
+## 4. Cart and Checkout
+- [x] User can add products to the cart.
+- [x] Cart displays the selected products.
+- [x] Product quantities can be increased.
+- [x] Product quantities can be decreased.
+- [x] Products can be removed.
+- [x] Subtotal is calculated correctly.
+- [x] Discount is calculated correctly.
+- [x] Grand total is calculated correctly.
+- [ ] Checkout works using the DummyJSON API.
+//Expected Request payload example after checking in Network
+{userId: 1, products: [{id: 1, quantity: 1}]}
+products
+: 
+[{id: 1, quantity: 1}]
+userId
+: 
+1
 
-5. Recipes and Recipe Details
-- [ ] Recipes load from DummyJSON.
-- [ ] Recipe information displays correctly.
-- [ ] Selecting a recipe opens its detail page.
-- [ ] Recipe images and ingredients display correctly.
-- [ ] Invalid recipe routes are handled.
+- [x] Checkout sends the correct product IDs and quantities to `/carts/add`.
+- [ ] Checkout uses the authenticated user's ID.
+//Console: appState.auth.user.id
 
-6. Community and Post Details
-- [ ] Community posts load correctly.
-- [ ] Selecting a post opens its detail page.
-- [ ] Post details display correctly.
-- [ ] Comments load correctly.
-- [ ] Comment author information displays correctly.
-- [ ] Logged-in users can add comments.
-- [ ] Empty comments are rejected.
-- [ ] Comments longer than 280 characters are rejected.
-- [ ] HTML-like input is displayed safely and does not execute as HTML or JavaScript.
+- [ ] Checkout displays a receipt using the API response.
+//Expected Reponse in fetch
+{
+    "id": 209,
+    "products": [
+        {
+            "id": 1,
+            "title": "Essence Mascara Lash Princess",
+            "price": 9.99,
+            "quantity": 2,
+            "total": 19.98,
+            "discountPercentage": 10.48,
+            "discountedPrice": 18,
+            "thumbnail": "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/thumbnail.webp"
+        }
+    ],
+    "total": 19.98,
+    "discountedTotal": 18,
+    "userId": 1,
+    "totalProducts": 1,
+    "totalQuantity": 2
+}
 
-7. People and User Profiles
-- [ ] People page displays users.
-- [ ] User information displays correctly.
-- [ ] Selecting a user opens their profile.
-- [ ] Profile details correspond to the selected user.
-- [ ] Invalid user routes are handled.
+- [x] Receipt displays the correct order ID and totals.
+- [x] Receipt displays the purchased products and quantities.
+- [x] Successful checkout empties the shopping cart.
+- [x] Successful checkout keeps the purchased stock reduced.
+- [x] Empty cart is handled properly.
+- [ ] Past orders load from the API.
+- [x] Past orders display the correct order information. ?????
+- [x] Cart remains saved after refreshing the page.
+- [x] Saved cart is restored after refreshing the page.
+- [x] Cart is cleared after logout.
 
-8. Tasks
-These are the six task requirements from the assignment. 
-- [ ] Tasks load for the authenticated user.
-- [ ] User can add a task with 3–120 characters.
-- [ ] User can mark a task as completed.
-- [ ] User can mark a completed task as active.
-- [ ] User can delete a task.
-- [ ] A task is removed only when the API confirms isDeleted: true.
-- [ ] Locally created tasks do not send invalid update/delete requests.
-- [ ] All filter works.
-- [ ] Active filter works.
-- [ ] Completed filter works.
-- [ ] The "N items left" counter is correct.
-- [ ] Pagination works if included in your implementation.
-Important: The original Tasks requirement specifies loading the authenticated user's todos. We should verify that your current implementation matches this, since we previously adjusted the page to display the global DummyJSON todos.
+## 5. Recipes and Recipe Details
+- [x] Recipes load from DummyJSON.
+- [x] Recipe information displays correctly.
+- [x] Selecting a recipe opens its detail page.
+- [x] Recipe images and ingredients display correctly.
+- [x] Invalid recipe routes are handled.
 
-9. Routing and Navigation
-- [ ] All navigation links work.
-- [ ] Active navigation link is highlighted.
-- [ ] Browser Back button works.
-- [ ] Browser Forward button works.
-- [ ] Direct navigation to valid routes works.
-- [ ] Protected routes redirect logged-out users to Login.
-- [ ] Unknown routes display the 404 page.
-- [ ] Back to Dashboard link on the 404 page works.
-- [ ] Login page hides the main header.
+## 6. Community and Post Details
+- [x] Community posts load correctly.
+- [x] Selecting a post opens its detail page.
+- [x] Post details display correctly.
+- [x] Comments load correctly.
+- [x] Comment author information displays correctly.
+- [x] Logged-in users can add comments.
+- [x] Empty comments are rejected.
+- [x] Comments longer than 280 characters are rejected.
+- [x] HTML-like input is displayed safely and does not execute as HTML or JavaScript.
 
-10. API and JavaScript requirements
-- [ ] API requests use fetch().
-- [ ] API requests are handled inside api.js.
-- [ ] API responses check response.ok.
-- [ ] Loading states are displayed when needed.
-- [ ] API errors are handled without crashing the app.
-- [ ] User and API content is safely escaped before being inserted into innerHTML.
-- [ ] Code uses const and let, not var.
-- [ ] No inline JavaScript event handlers.
-- [ ] Project uses vanilla JavaScript and ES modules.
-- [ ] Project runs through Live Server.
+## 7. People and User Profiles
+- [x] People page displays users.
+- [x] User information displays correctly.
+- [x] Selecting a user opens their profile.
+- [x] Profile details correspond to the selected user.
+- [x] Invalid user routes are handled.
 
-11. Appearance and final checks
-- [ ] Header and navigation display correctly.
-- [ ] Profile avatar and name are aligned.
-- [ ] Buttons and forms are styled consistently.
-- [ ] Pages are readable on different screen sizes.
-- [ ] No blank pages.
-- [ ] No unexpected console errors.
-- [ ] No broken images.
-- [ ] No broken navigation links.
+## 8. Tasks
+These are the six task requirements from the assignment.
+
+- [x] Tasks load for the authenticated user.
+- [x] User can add a task with 3–120 characters.
+- [x] User can mark a task as completed.
+- [x] User can mark a completed task as active.
+- [x] User can delete a task.
+- [x] A task is removed only when the API confirms `isDeleted: true`.
+//Response: isDeleted
+- [x] Locally created tasks do not send invalid update/delete requests.
+- [x] All filter works.
+- [x] Active filter works.
+- [x] Completed filter works.
+- [x] The "N items left" counter is correct.
+- [x] Pagination works if included in your implementation.
+
+**Important:** The original Tasks requirement specifies loading the authenticated user's todos. We should verify that your current implementation matches this, since we previously adjusted the page to display the global DummyJSON todos.
+
+## 9. Routing and Navigation
+- [x] All navigation links work.
+- [x] Active navigation link is highlighted.
+- [x] Browser Back button works.
+- [x] Browser Forward button works.
+- [x] Direct navigation to valid routes works.
+- [x] Protected routes redirect logged-out users to Login.
+- [x] Unknown routes display the 404 page.
+- [x] Back to Dashboard link on the 404 page works.
+- [x] Login page hides the main header.
+
+## 10. API and JavaScript Requirements
+- [x] API requests use `fetch()`.
+- [x] API requests are handled inside `api.js`.
+- [x] API responses check `response.ok`.
+- [x] Loading states are displayed when needed.
+- [x] API errors are handled without crashing the app.
+- [x] User and API content is safely escaped before being inserted into `innerHTML`.
+- [x] Code uses `const` and `let`, not `var`.
+- [x] No inline JavaScript event handlers.
+
+## 11. Appearance and Final Checks
+- [x] Header and navigation display correctly.
+- [x] Profile avatar and name are aligned.
+- [x] Buttons and forms are styled consistently.
+- [x] Pages are readable on different screen sizes.
+- [x] No blank pages.
+- [x] No unexpected console errors.
+- [x] No broken images.
+- [x] No broken navigation links.

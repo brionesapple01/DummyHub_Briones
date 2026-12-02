@@ -3,14 +3,14 @@
 const routes = [
   { name: 'login', pattern: /^\/login$/, guard: 'guest', title: 'Login', navName: '' },
   { name: 'dashboard', pattern: /^\/$/, guard: 'auth', title: 'Dashboard', navName: 'dashboard' },
-  { name: 'shop', pattern: /^\/shop$/, guard: 'public', title: 'Shop', navName: 'shop' },
+  { name: 'shop', pattern: /^\/shop$/, guard: 'auth', title: 'Shop', navName: 'shop' },
   { name: 'product-detail', pattern: /^\/shop\/(\d+)$/, guard: 'public', title: 'Product Detail', navName: 'shop' },
   { name: 'cart', pattern: /^\/cart$/, guard: 'auth', title: 'Cart', navName: 'cart' },
-  { name: 'recipes', pattern: /^\/recipes$/, guard: 'public', title: 'Recipes', navName: 'recipes' },
+  { name: 'recipes', pattern: /^\/recipes$/, guard: 'auth', title: 'Recipes', navName: 'recipes' },
   { name: 'recipe-detail', pattern: /^\/recipes\/(\d+)$/, guard: 'public', title: 'Recipe Detail', navName: 'recipes' },
-  { name: 'community', pattern: /^\/community$/, guard: 'public', title: 'Community', navName: 'community' },
+  { name: 'community', pattern: /^\/community$/, guard: 'auth', title: 'Community', navName: 'community' },
   { name: 'post-detail', pattern: /^\/community\/(\d+)$/, guard: 'public', title: 'Post Detail', navName: 'community' },
-  { name: 'people', pattern: /^\/people$/, guard: 'public', title: 'People', navName: 'people' },
+  { name: 'people', pattern: /^\/people$/, guard: 'auth', title: 'People', navName: 'people' },
   { name: 'user-profile', pattern: /^\/people\/(\d+)$/, guard: 'public', title: 'User Profile', navName: 'people' },
   { name: 'tasks', pattern: /^\/tasks$/, guard: 'auth', title: 'Tasks', navName: 'tasks' }
 ];
@@ -151,8 +151,6 @@ const drawPlaceholder = (container, route) => {
 };
 
 // Draws the current page.
-
-// Draws the current page.
 const renderCurrentView = () => {
   const route = getState().route;
   const header = document.querySelector('header');
@@ -183,21 +181,24 @@ const renderCurrentView = () => {
   }
 };
 
-
 // Handles Logout clicks.
 const handleLogout = (event) => {
   if (event.target.id !== 'logout-button') {
     return;
   }
 
+  // Clear the authentication session, cart, and modified product stock.
   setState({
     auth: {
       user: null,
       accessToken: null,
       refreshToken: null
-    }
+    },
+    cart: [],
+    productStocks: {}
   });
 
+  // Redirect to Login.
   window.location.hash = '#/login';
 };
 
